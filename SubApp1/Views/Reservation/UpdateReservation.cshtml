@@ -1,0 +1,285 @@
+
+@model StudyBookingTool.ViewModels.ReservationViewModel
+
+<section class="container page-container">
+    <!-- Back button that returns the user to the immediate previous screen in the user flow -->
+    <a 
+      asp-controller="Reservation" 
+      asp-action="ReservationList"
+      asp-route-id="@Model.ReservationDetail.Id"
+      class="btn back-btn"> 
+      <i class="fa-solid fa-angle-left"></i>
+      Reservations
+    </a> 
+    
+  <header>
+    <h1>Edit Reservation</h1>
+    <p>Edit your reservation to fit your new requirements. 
+      You can also unbook it if you no longer need the reservation.</p>
+  </header>
+  <hr>
+  <h2 class="text-center">Current reservation: @Model.ReservationDetail.Id</h2>
+    <div class="row">
+      <div class="col mx-2 info-box">
+        <!-- Date and Time -->
+        <h4 class="info-box-title"> Date and Time</h4>
+          <p><i class="fa-regular fa-calendar"></i>
+            <strong>Date:</strong> 
+            @Model.ReservationDetail.ReservationDate.ToString("dd.MM.yyyy")</p>
+          <p><i class="fa-regular fa-clock"></i>
+            <strong>Time:</strong> @TimeSpan.FromMinutes(Model.ReservationDetail.StartTime).ToString(@"hh\:mm")
+            - @TimeSpan.FromMinutes(Model.ReservationDetail.EndTime).ToString(@"hh\:mm")</p>
+      </div>
+      <!-- Location -->
+      <div class="col-6 mx-2 info-box">
+        <h4 class="info-box-title"> Location</h4>
+          <p><i class="fa-solid fa-building"></i>
+            <strong>Building:</strong> @Model.RoomDetail.Building.Name</p>
+          <p><i class="fa-solid fa-stairs"></i>
+            <strong>Floor:</strong>
+            @*Displays the floor number*@  
+            @if (Model.RoomDetail.Floor == -1)
+            {
+            <span>@(Model.RoomDetail.Floor) (Basement)</span>
+            }
+            else if (Model.RoomDetail.Floor == 0)
+            {
+            <span>@(Model.RoomDetail.Floor) (Ground Floor)</span>
+            }
+            else if (Model.RoomDetail.Floor == 1)
+            {
+            <span>@(Model.RoomDetail.Floor)st Floor</span>
+            }
+            else if (Model.RoomDetail.Floor == 2)
+            {
+            <span>@(Model.RoomDetail.Floor)nd Floor</span>
+            }
+            else if (Model.RoomDetail.Floor == 3)
+            {
+            <span>@(Model.RoomDetail.Floor)rd Floor</span>
+            }
+            else
+            {
+            <span> @(Model.RoomDetail.Floor)th Floor</span>
+            }
+          </p> 
+          <p><i class="fa-solid fa-location-dot"></i>
+            <strong>Area:</strong> @Model.RoomDetail.Area</p>
+      </div>
+      <!-- Room specifications -->
+      <div class="col mx-2 info-box">
+        <h4 class="info-box-title"> Room details:</h4>
+          <p><i class="fa-solid fa-hashtag"></i>
+            <strong>Room Number:</strong> @Model.RoomDetail.RoomNumber</p>
+          <p><i class="fa-solid fa-users"></i>
+            <strong>Capacity:</strong> @Model.RoomDetail.Capacity </p>
+            <p><i class="fa-solid fa-layer-group"></i>
+        <strong>Attributes:</strong></p>
+        <ul class="list-unstyled">
+          @foreach (var roomAttribute in Model.RoomDetail.Attributes)
+          {
+            <li class="ml-3"><span class="badge badge-light">@roomAttribute.Description</span></li>
+          }
+        </ul>
+      </div>
+    </div>
+    
+    <!--Search for another room-->
+  <hr>
+  <h2>Find a new room</h2>
+
+  @if (!ViewData.ModelState.IsValid)
+  {
+    <div class="alert alert-warning" role="alert">
+      <p>
+        Please correct the following <strong>errors</strong> before searching for available rooms.
+      </p>
+      <hr>
+      <div class="text-danger" asp-validation-summary="All"></div>
+    </div>
+  }
+
+    <form asp-controller="Room"
+          asp-action="SearchRoomForUpdate"
+          method="get">
+      <!-- Search needs an ID tag, bug without -->
+      <input type="hidden" 
+              name="reservationId"
+              value="@Model.ReservationDetail.Id">
+<!-- Date and Capacity -->
+      <div class="row">
+        <div class="col">
+          <label asp-for="SearchCriteria.Date" 
+                   for="date" 
+                   class="form-label">
+                   <i class="fa-regular fa-calendar"></i>
+                   Date</label>
+
+            @*Sets the default booking date using the value from the controller.*@
+            <input asp-for="SearchCriteria.Date" 
+                   type="date" 
+                   class="form-control" 
+                   id="date" name="date" 
+                   min = "@DateTime.Today.ToString("yyyy-MM-dd")"
+                   value="@Model.SearchCriteria.Date.ToString("yyyy-MM-dd")">
+
+            <span asp-validation-for="SearchCriteria.Date" 
+                  class="text-danger"></span>
+        </div>
+        <div class="col">
+          <label asp-for="SearchCriteria.Capacity" 
+                     for="capacity"
+                     class="form-label">
+                     <i class="fa-solid fa-users"></i>
+                     Minimum Capacity</label>
+              
+              <input asp-for="SearchCriteria.Capacity" 
+                     type="number" 
+                     class="form-control" 
+                     id="capacity" 
+                     name="capacity" 
+                     placeholder="Number of people" 
+                     value="@Model.SearchCriteria.Capacity">
+
+              <span asp-validation-for="SearchCriteria.Capacity"
+                    class="text-danger"></span>  
+        </div>
+      </div>
+
+    <!-- Start and End Time -->
+    <hr>
+      <div class="row">
+        <div class="col">
+          <label asp-for="SearchCriteria.StartTime" 
+                 for="startTime" 
+                 class="form-label">
+                 <i class="fa-solid fa-hourglass-start"></i>
+                 From:</label>
+
+          @*Sets the default booking start time.*@
+          <input type="time" 
+                 class="form-control" 
+                 id="startTime" 
+                 name="startTime" 
+                 value="@($"{Model.SearchCriteria.StartTime / 60:D2}:{Model.SearchCriteria.StartTime % 60:D2}")" 
+                 required>
+          <span asp-validation-for="SearchCriteria.StartTime" class="text-danger"></span>       
+
+        </div>
+        <div class="col">      
+          <label asp-for="SearchCriteria.EndTime" for="endTime" 
+                 class="form-label">
+                 <i class="fa-solid fa-hourglass-end"></i>
+                 To:</label>
+
+          @*Sets the default booking end time.*@
+          <input asp-for="SearchCriteria.EndTime" 
+                 type="time" 
+                 class="form-control" 
+                 id="endTime" name="endTime" 
+                 value="@($"{Model.SearchCriteria.EndTime/60:D2}:{Model.SearchCriteria.EndTime % 60:D2}")" 
+                 required>
+
+          <span asp-validation-for="SearchCriteria.EndTime" class="text-danger"></span>  
+        </div>
+      </div>
+    <!-- Area and Building -->  
+    <hr>
+      <div class="row">
+        <div class="col">
+          <label for="area" 
+                   class="form-label">
+                    <i class="fa-solid fa-location-dot"></i>
+                   Area</label>
+            
+            <select class="form-control" id="area" name="area">
+
+              <option value="">All Areas</option>
+
+              @foreach (var area in Model.SearchCriteria.AllAreas)
+                {
+                  <option value="@area" selected ="@(Model.SearchCriteria.Area == area)">
+                  @area
+                  </option>
+                }
+
+            </select>
+        </div>
+        <div class="col">
+          <label for="buildingId" 
+                    class="form-label">
+                    <i class="fa-solid fa-building"></i>
+                    Building</label>
+
+              <select class="form-control" id="buildingId" name="buildingId">
+                <option value="">All buildings</option>
+
+                @foreach (var building in Model.Buildings) 
+                {
+                  <option value="@building.Id"
+                  selected ="@(Model.BuildingId == building.Id)">
+                  @building.Name
+                  </option>
+                }
+              </select>
+        </div>
+      </div>
+      
+      <!-- Equipment checkbox -->
+      <div class="mt-3 ml-2">
+        <input type="checkbox" name="" id="AttributesCheckbox">
+        <label for="">Room needs special equipment</label>
+      </div>
+
+      <!-- Attributes -->
+      <div id="AttributesFormPart">
+        <hr>
+        <h4>Attributes</h4>
+        <p> Select the equipment(s) you are looking for below. </p>
+          <div class="d-flex flex-row">
+          @foreach(var roomAttribute in Model.SearchCriteria.Attributes)
+          {
+            <div class="p2 ml-4">
+              <input type="checkbox" name="AttributeIds" value="@roomAttribute.Id" id="@roomAttribute.Id">
+
+              <label for="@roomAttribute.Id">@roomAttribute.Description</label>
+            </div>
+          }
+          </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="form mt-4">
+        <button type="submit" 
+            class="btn btn-primary ml-2">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Search Rooms</button>
+
+          <!--Cancel reservation-->
+        <a        
+          asp-controller= "Reservation" 
+          asp-action="DeleteConfirm" 
+          asp-route-id="@Model.ReservationDetail.Id"
+          class="btn btn-danger ml-2">
+          <i class="fa-solid fa-trash"></i>
+          Cancel Reservation
+        </a>
+      </div>     
+      </form>
+</section>
+
+@if (Model.SearchCriteria.HasSearched){
+        <section class="container">
+        <partial name= "~/Views/Shared/_RoomResults.cshtml" model="Model.SearchCriteria.SearchResults"/>
+        </section>
+      }
+
+<!--Add the section Scripts block to the bottom of any view that contains a form requiring
+client-side validation-->
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial"/>
+}
+
+
+<script src="~/js/roomSearch.js"></script>

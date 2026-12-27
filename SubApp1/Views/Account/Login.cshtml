@@ -1,0 +1,50 @@
+
+@model StudyBookingTool.ViewModels.LoginViewModel
+
+
+<section class="container slim-container text-center">
+  <h2>Login</h2>
+  
+  <form asp-action="Login" method="post">
+    <!-- Hidden input preserves ReturnUrl across from posts -->
+    <input type="hidden" asp-for="ReturnUrl" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+  <!-- Email input -->
+  <div class="form-outline mb-4 mx-2">
+    <label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" class="form-control" autocomplete="email"/>
+    <span asp-validation-for="Email" class="text-danger"></span>
+  </div>
+
+  <!-- Password input -->
+  <div class="form-outline mb-4 mx-2">
+    <label asp-for="Password" class="form-label"></label>
+    <input asp-for="Password" class="form-control" autocomplete="current-password" />
+    <span asp-validation-for="Password" class="text-danger"></span>   
+  </div>
+
+  <!-- grid layout for inline styling -->
+  <div class="row mb-4">
+    <div class="col d-flex justify-content-center">
+      <!-- Checkbox -->
+      <div class="form-check">
+        <input asp-for="RememberMe" class="form-check-input"/>
+        <label asp-for="RememberMe" class="form-check-label"></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sing inn button -->
+  <button type="submit" class="btn btn-primary btn-block mb-4">
+  Log in</button>
+  </form>
+</section>
+
+<!--Add the section Scripts block to the bottom of any view that contains a form requiring
+client-side validation-->
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial"/>
+}

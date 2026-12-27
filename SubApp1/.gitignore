@@ -1,0 +1,8 @@
+.obsidian
+.DS_store
+obj/
+bin/
+node_modules/
+dist/
+Logs
+

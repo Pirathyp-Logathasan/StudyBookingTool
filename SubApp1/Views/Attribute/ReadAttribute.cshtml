@@ -1,0 +1,52 @@
+@model List<StudyBookingTool.Models.Attribute>
+
+<section class="container page-container">
+
+ 
+
+  <a asp-controller="Home" asp-action="Index" class="btn back-btn"><i class="fa-solid fa-chevron-left"></i> Home</a>
+
+  <h2>Attributes</h2>
+
+   @* Shows a message after an attribute has been created, updated or deleted *@
+  @if (TempData["AttributeSuccessMessage"] != null)
+  {
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <strong>@TempData["AttributeSuccessMessage"]</strong>
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+  }
+
+  <a asp-controller="Attribute" asp-action="CreateAttribute" class="btn btn-primary mb-3"><i class="fa-solid fa-plus"></i> Add attribute</a>
+
+  @if (Model.Any())
+  {
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @foreach (var _attribute in Model)
+        {
+          <tr>
+            <td>@_attribute.Description</td>
+            <td>
+              <a asp-controller="Attribute" asp-action="UpdateAttribute" asp-route-id="@_attribute.Id" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen-to-square"></i> Edit</a>
+              <a asp-controller="Attribute" asp-action="DeleteAttribute" asp-route-id="@_attribute.Id" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i> Delete</a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+  else
+  {
+    <p>No attributes have been added yet.</p>
+  }
+
+</section>

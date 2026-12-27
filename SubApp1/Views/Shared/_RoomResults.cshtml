@@ -1,0 +1,90 @@
+
+@model List<StudyBookingTool.ViewModels.RoomSearchResultViewModel>
+
+@* Partial view used to display rooms matching the search criteria. 
+   Shared between room booking and reservation editing. 
+   Only available rooms are shown. 
+*@
+
+@{
+  // Filter once, so the count, the table and the empty status use the same list. 
+  var availableRooms 
+  = Model.Where(result => result.IsAvailable).ToList();
+  }
+
+
+<div id="room-results">
+
+  <h2>Search results</h2>
+
+  @if (availableRooms.Any())
+  {
+
+    <p>Total Number of available rooms: @availableRooms.Count</p>
+
+    <table class="table table-striped table-responsive">
+      <thead>
+        <tr>
+          <th scope="col">Area</th>
+          <th scope="col">Building</th>
+          <th scope="col">Floor</th>
+          <th scope="col">Room Number</th>
+          <th scope="col">Capacity</th>
+          <th scope="col">Attributes</th> 
+          <th class="text-center" scope="col">Action</th> 
+        </tr>
+      </thead>
+
+      <tbody>
+        @foreach (var result in availableRooms)
+        {
+          <tr>
+            <td> @result.Room.Area</td>
+            <td> @result.Room.Building.Name</td>
+            <td class="text-center"> @result.Room.Floor</td>
+            <td class="text-center"> @result.Room.RoomNumber</td>
+            <td class="text-center"> @result.Room.Capacity</td>
+            <td>
+              <ul class="list-unstyled"> 
+            @foreach (var roomAttribute in result.Room.Attributes)
+            {
+              <li><span class="badge badge-light">@roomAttribute.Description</span></li>
+            }
+            </ul>
+            </td>
+            <td>                
+                <form asp-controller="Reservation"
+                asp-action="CreateConfirm"
+                method="post">
+
+                <input type="hidden" name="RoomId" value="@result.Room.RoomId"/>
+                <input type="hidden" name="ReservationDate" value="@result.ReservationDate"/>
+                <input type="hidden" name="StartTime" value="@result.StartTime"/>
+                <input type="hidden" name="EndTime" value="@result.EndTime" />
+                <input type="hidden" name="Id" value="@result.ReservationId">
+                <input type="hidden" name="Attribute" id="Attribute" value="@result.Room.Attributes">
+
+                <button type="submit" class="btn btn-success"><i class="fa-regular fa-calendar-plus"></i>Book</button>        
+                </form>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+  else
+  {
+      <h3>No rooms found!</h3>
+        <p>We couldn't find any available rooms matching your search criteria.</p>
+    
+      <h4>Here are some suggestions:</h4>
+        <ul>
+          <li>Try selecting a different building.</li>
+          <li>Adjust the required room capacity.</li>
+          <li>Choose a different date or time.</li>
+          <li>Select different room Attributes.</li>
+        </ul>
+  }
+</div>
+
+<script src="~/js/roomSearch.js"></script>

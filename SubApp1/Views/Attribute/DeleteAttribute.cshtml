@@ -1,0 +1,17 @@
+@model StudyBookingTool.Models.Attribute
+
+<section class="container page-container">
+
+  <a asp-controller="Attribute" asp-action="ReadAttribute" class="btn back-btn"><i class="fa-solid fa-chevron-left"></i> Attributes</a>
+
+  <h2>Delete attribute</h2>
+
+  <p>Are you sure you want to delete <strong>@Model.Description</strong>?</p>
+
+  <form asp-controller="Attribute" asp-action="DeleteAttributeConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger ml-2"><i class="fa-solid fa-trash"></i> Delete</button>
+    <a asp-controller="Attribute" asp-action="ReadAttribute" class="btn btn-secondary ml-2"><i class="fa-solid fa-xmark"></i> Cancel</a>
+  </form>
+
+</section>

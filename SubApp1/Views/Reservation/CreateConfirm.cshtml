@@ -1,0 +1,116 @@
+<!--Model tells the Razor view, this view is intended to receive a specific type of data -->
+@model StudyBookingTool.ViewModels.ReservationViewModel
+
+
+<section class="container page-container mt-4">
+  <!-- Back button that returns the user to the immediate previous screen in the user flow -->
+  <a asp-controller="Room" asp-action="RoomBooking" class="btn back-btn">
+    <i class="fa-solid fa-angle-left"></i>
+    Booking
+  </a>
+
+  <header class="mb-4">
+    <h1>Confirm Reservation</h1>
+    <p>Review your reservation details before confirming.</p>
+  </header>
+        
+  <hr>
+  <h2 class="text-center">Reservation Details</h2>
+  <div class="row">
+    <div class="col mx-2 info-box">
+      <!-- Date and Time -->
+      <h4 class="info-box-title"> Date and Time</h4>
+      <p><i class="fa-regular fa-calendar"></i>
+        <strong>Date:</strong>
+        @Model.ReservationDetail.ReservationDate.ToString("dd.MM.yyyy")
+      </p>
+      <p><i class="fa-regular fa-clock"></i>
+        <strong>Time:</strong> @TimeSpan.FromMinutes(Model.ReservationDetail.StartTime).ToString(@"hh\:mm")
+        - @TimeSpan.FromMinutes(Model.ReservationDetail.EndTime).ToString(@"hh\:mm")
+      </p>
+    </div>
+    <!-- Location -->
+    <div class="col-6 mx-2 info-box">
+      <h4 class="info-box-title"> Location</h4>
+      <p><i class="fa-solid fa-building"></i>
+        <strong>Building:</strong> @Model.RoomDetail.Building.Name
+      </p>
+      <p><i class="fa-solid fa-stairs"></i>
+        <strong>Floor:</strong>
+        @*Displays the floor number*@
+        @if (Model.RoomDetail.Floor == -1)
+        {
+          <span>@(Model.RoomDetail.Floor) (Basement)</span>
+        }
+        else if (Model.RoomDetail.Floor == 0)
+        {
+          <span>@(Model.RoomDetail.Floor) (Ground Floor)</span>
+        }
+        else if (Model.RoomDetail.Floor == 1)
+        {
+          <span>@(Model.RoomDetail.Floor)st Floor</span>
+        }
+        else if (Model.RoomDetail.Floor == 2)
+        {
+          <span>@(Model.RoomDetail.Floor)nd Floor</span>
+        }
+        else if (Model.RoomDetail.Floor == 3)
+        {
+          <span>@(Model.RoomDetail.Floor)rd Floor</span>
+        }
+        else
+        {
+          <span> @(Model.RoomDetail.Floor)th Floor</span>
+        }
+      </p>
+      <p><i class="fa-solid fa-location-dot"></i>
+        <strong>Area:</strong> @Model.RoomDetail.Area
+      </p>
+    </div>
+    <!-- Room specifications -->
+    <div class="col mx-2 info-box">
+      <h4 class="info-box-title"> Room details:</h4>
+      <p><i class="fa-solid fa-door-open"></i>
+        <strong>Room Number:</strong> @Model.RoomDetail.RoomNumber</p>
+        <p><i class="fa-solid fa-users"></i>
+          <strong>Capacity:</strong> @Model.RoomDetail.Capacity
+        </p>
+
+        <!--Displays the attributes belonging to the specific room-->
+        <p><i class="fa-solid fa-layer-group"></i>
+        <strong>Attributes:</strong></p>
+        <ul class="list-unstyled">
+          @foreach (var roomAttribute in Model.RoomDetail.Attributes)
+          {
+            <li class="ml-3"><span class="badge badge-light">@roomAttribute.Description</span></li>
+          }
+        </ul>
+      </div>
+    </div>
+    
+    <hr>
+    <h2>Confirm your Reservation</h2>
+    <p>Are you sure you want to reserve this study room?</p>
+
+    <form asp-controller="Reservation" asp-action="CreateReservation" method="post">
+
+      <input type="hidden" name="id" value="@Model.ReservationDetail.Id">
+
+      <input type="hidden" name="RoomId" value="@Model.ReservationDetail.RoomId">
+
+      <input type="hidden" name="ReservationDate" value="@Model.ReservationDetail.ReservationDate">
+
+      <input type="hidden" name="StartTime" value="@Model.ReservationDetail.StartTime">
+
+      <input type="hidden" name="EndTime" value="@Model.ReservationDetail.EndTime">
+
+      <button type="submit" class="btn btn-success">
+        <i class="fa-solid fa-check"></i>
+        Confirm Reservation</button>
+
+        <a asp-controller="Room" asp-action="RoomBooking" class="btn btn-secondary">
+          <i class="fa-solid fa-xmark"></i>
+          Cancel
+        </a>
+      </form>
+    </section>

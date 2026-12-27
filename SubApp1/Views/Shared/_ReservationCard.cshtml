@@ -1,0 +1,91 @@
+
+@model StudyBookingTool.ViewModels.ReservationViewModel
+
+<div class="card-item w-100">
+  <div class="card-body">
+      <h5 class="card-title">Reservation ID: @Model.ReservationDetail.Id</h5>
+
+      <!--Only admins can see who booked the room-->
+        @if (User.IsInRole("Admin"))
+        {
+      <p class="card-text">
+        <i class="fa-regular fa-user"></i>
+        <strong>Booked By: @Model.OwnerEmail</strong>
+      </p>
+      }
+
+      <p class="card-text">
+          <i class="fa-regular fa-calendar"></i> <strong>Reservation Date:</strong> @Model.ReservationDetail.ReservationDate.ToString("dd.MM.yyyy")<br>
+          <i class="fa-regular fa-clock"></i> <strong>Time:</strong> @TimeSpan.FromMinutes(Model.ReservationDetail.StartTime).ToString(@"hh\:mm") - @TimeSpan.FromMinutes(Model.ReservationDetail.EndTime).ToString(@"hh\:mm") <br>
+      </p>
+
+      <p class="card-text">
+          <i class="fa-solid fa-building"></i> <strong>Building:</strong> @Model.RoomDetail.Building.Name <br>
+          <i class="fa-solid fa-location-dot"></i> <strong>Area:</strong> @Model.RoomDetail.Area <br>
+          <i class="fa-solid fa-stairs"></i> <strong>Floor:</strong> 
+          @*Displays the floor number*@  
+          @if (Model.RoomDetail.Floor == -1)
+          {
+              <span>@(Model.RoomDetail.Floor) (Basement)</span>
+          }
+          else if (Model.RoomDetail.Floor == 0)
+          {
+              <span>@(Model.RoomDetail.Floor) (Ground Floor)</span>
+          }
+          else if (Model.RoomDetail.Floor == 1)
+          {
+              <span>@(Model.RoomDetail.Floor)st Floor</span>
+          }
+          else if (Model.RoomDetail.Floor == 2)
+          {
+              <span>@(Model.RoomDetail.Floor)nd Floor</span>
+          }
+          else if (Model.RoomDetail.Floor == 3)
+          {
+              <span>@(Model.RoomDetail.Floor)rd Floor</span>
+          }
+          else
+          {
+              <span> @(Model.RoomDetail.Floor)th Floor</span>
+          }
+      <br>
+      </p>
+
+      <p class="card-text">
+          <i class="fa-solid fa-hashtag"></i> <strong>Room Number:</strong> @Model.RoomDetail.RoomNumber <br>
+          <i class="fa-solid fa-users"></i> <strong>Capacity:</strong> @Model.RoomDetail.Capacity
+      </p>
+      <p class="card-text">
+        <p><i class="fa-solid fa-layer-group"></i>
+        <strong>Attributes:</strong> 
+        <ul class="list-unstyled">
+           <!--Displays the attributes belonging to the specific room-->
+        @foreach (var roomAttribute in Model.RoomDetail.Attributes)
+        {
+            <li class="ml-2"><span class="badge badge-light">@roomAttribute.Description</span></li>
+        }
+        </ul>
+    </p>
+        <br>
+
+      
+
+      @*Display actions depending on reservation status*@
+      @if (Model.Status == "Upcoming")
+      {
+        <a asp-controller="Reservation" asp-action="UpdateReservation" asp-route-id="@Model.ReservationDetail.Id" class="btn btn-primary ml-2">
+          <i class="fa-solid fa-pen-to-square"></i> Edit Reservation
+        </a>
+
+        <a asp-controller="Reservation" asp-action="DeleteConfirm" asp-route-id="@Model.ReservationDetail.Id" class="btn btn-danger ml-2">
+          <i class="fa-solid fa-trash"></i> Cancel Reservation
+      </a>
+      }
+      else if (Model.Status == "Current")
+        {
+          <a asp-controller="Reservation" asp-action="DeleteConfirm" asp-route-id="@Model.ReservationDetail.Id" class="btn btn-danger ml-2">
+          <i class="fa-solid fa-trash"></i> Cancel Reservation
+          </a>
+        }
+  </div>
+</div>

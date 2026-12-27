@@ -1,0 +1,62 @@
+@model StudyBookingTool.ViewModels.RegisterViewModel
+
+<section class="container slim-container">
+  <h2>Register</h2>
+  <form asp-action="Register" method="post">
+    <div class="row">
+      <div class="col-md-6">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+          <label asp-for="Email" class="form-label"></label>
+          <input asp-for="Email" class="form-control" />
+          <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <label asp-for="Role" class="form-label">Role</label>
+        <select asp-for="Role" class="form-control" id="roleSelect">
+          <option value="Student">Student</option>
+          <option value="Admin">Admin</option>
+        </select>
+        <span asp-validation-for="Role" class="text-danger"></span>
+      </div>
+      <div class="col">
+        <div class="mb-3">
+          <label asp-for="Password" class="form-label"></label>
+          <input asp-for="Password" class="form-control" />
+          <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+          <label asp-for="ConfirmPassword" class="form-label"></label>
+          <input asp-for="ConfirmPassword" class="form-control" />
+          <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <!-- Both the input and the alert are now inside #adminCodeField -->
+        <div id="adminCodeField">
+          <label asp-for="AdminCode" class="form-label">Admin authorization code</label>
+          <input asp-for="AdminCode" class="form-control" id="adminCodeFieldInput" placeholder="Admin code">
+          <span asp-validation-for="AdminCode" class="text-danger"></span>
+        </div>
+      </div>
+      <div class="col">
+        <button type="submit" class="btn btn-primary">Register</button>
+      </div>
+    </div>
+    <div class="alert alert-primary alert-dismissible fade show mt-3" id="authenticationMessage" role="alert">
+      Admin accounts require an authorization code. Enter the authorization code to register as an administrator.
+      Contact your system administrator if you don't have one.
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+  </form>
+</section>
+
+<!--Add the section Scripts block to the bottom of any view that contains a form requiring client-side validation-->
+<!--userRegistration shows the admin code field only when "Admin" is selected as role-->
+@section Scripts {
+  <partial name="_ValidationScriptsPartial" />
+  <script src="~/js/userRegistration.js"></script>
+}

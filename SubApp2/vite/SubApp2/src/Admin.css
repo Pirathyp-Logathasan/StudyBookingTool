@@ -1,0 +1,85 @@
+.admin-layout {
+  padding-left: 2em;
+  padding-right: 2em;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #1f3329;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+  width: calc(100% - 2rem);
+  border-radius: 5px;
+}
+
+.admin-card.card {
+  color: white;
+  background-color: #1f3329;
+  border: 2px solid #18251d;
+  border-radius: 5px;
+}
+
+.admin-card form {
+  width: 100%;
+  max-width: 75%;
+}
+.admin-card form label {
+  display: block;
+  margin-bottom: 0.75rem;
+  text-align: left;
+}
+
+.admin-card form input:not([type="checkbox"]),
+.admin-card form select,
+.admin-card form textarea {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  margin-top: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #aeb8b1;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #18251d;
+}
+
+/* RENAME FROM UL.PROFILE */
+ul.admin {
+  padding: 0;
+  margin: 2vw;
+  list-style: none;
+}
+
+li.admin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding: 1rem;
+  background-color: #18251d;
+  border: 1px solid #101913;
+  border-radius: 6px;
+}
+
+.action-btns {
+  margin-left: auto;
+  padding-right: 1vw;
+}
+
+.action-btns button {
+  margin: 10px;
+}
+
+.section.form {
+  margin: auto;
+  display: flex;
+  max-width: 40%;
+  flex-direction: column;
+}
+.global-message{
+  position: sticky;
+  top: 20px;
+  z-index: 1;
+}

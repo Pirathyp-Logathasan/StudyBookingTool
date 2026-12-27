@@ -1,0 +1,177 @@
+@model List<StudyBookingTool.ViewModels.ReservationViewModel>
+    
+
+    <section class="container page-container">
+
+        @*Displays a success message when a reservation has been successfully created, updated or deleted.*@
+        @if (TempData["ReservationSuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <strong>@TempData["ReservationSuccessMessage"]</strong>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+        @*Displays an error message when a reservation cannot be edited because it has already started.*@
+        @if (TempData ["ReservationErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <strong>@TempData["ReservationErrorMessage"]</strong>
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>  
+        }
+
+        <!-- Back button -->
+        <a asp-controller="Home" asp-action="Index" class="btn back-btn">
+            <i class="fa-solid fa-angle-left"></i> Home
+        </a>
+
+        <!--Reservation navigation tabs-->
+        <ul class="nav nav-pills nav-fill mb-4">
+            <li class="nav-item mx-2">
+                <a class="nav-link btn-primary active" 
+                        data-toggle ="pill" 
+                        href="#upcoming">
+                    Upcoming (@Model.Count(Reservation => Reservation.Status == "Upcoming"))
+                </a>
+            </li>
+
+            <li class="nav-item mx-2">
+                <a class="nav-link btn-primary"
+                        data-toggle="pill"
+                        href = "#current">
+                    Current (@Model.Count(reservation => reservation.Status == "Current")) 
+                </a>
+            </li>
+            
+            <li class="nav-item mx-2">
+                <a class="nav-link btn-primary"
+                        data-toggle="pill"
+                        href = "#previous">
+                    Previous (@Model.Count(reservation => reservation.Status == "Previous")) 
+                </a>
+            </li>
+        </ul>
+
+        <!--Tab content-->
+        <div class="tab-content">
+
+            <!--Upcoming reservation-->
+            <div class="tab-pane fade show active" id="upcoming">
+                <div class="row row-cols-1 row-cols-md-2 gy-4">
+                    @if (Model.Any(Reservation => Reservation.Status == "Upcoming"))
+                    {
+                        @foreach (var reservation in Model.Where(Reservation => Reservation.Status == "Upcoming"))
+                        {
+                            <div class="col mb-4 d-flex">
+                                <partial name="~/Views/Shared/_ReservationCard.cshtml" model="reservation"></partial>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12">
+                            <p>No upcoming reservations found</p>
+                        </div>
+                    }
+                    <!--Create new reservation card-->
+                    <div class="col mb-4 d-flex">
+                        <div class="card-item w-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Create a new reservation!</h5>
+                                <!-- Pirat oppdater under her pls  -->
+                                @if (Model.Any()) 
+                                {
+                                     <p class="card-text">
+                                        Want to make another booking for a new meeting or reschedule?
+                                    </p>
+                                }
+                                else
+                                {
+                                    <p class="card-text">
+                                        You don't have any upcoming reservations yet. 
+                                        Ready to book a study room? Get started below!
+                                    </p>   
+                                }
+                                <br>
+                                <a asp-controller="Room" asp-action="RoomBooking" class="btn btn-primary">
+                                    <i class="fa-regular pointer-events-none fa-calendar-plus"></i> Book a Room
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Current reservation-->
+            <div class="tab-pane fade" id="current">
+                <div class="row row-cols-1 row-cols-md-2 gy-4">
+                    @if (Model.Any(reservation => reservation.Status == "Current"))
+                    {
+                        @foreach (var reservation in Model.Where(Reservation => Reservation.Status == "Current"))
+                        {
+                            <div class="col mb-4 d-flex">
+                                <partial name="~/Views/Shared/_ReservationCard.cshtml" model= "reservation"></partial>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12">
+                            <p>No current reservations found</p>
+                        </div>
+                    }
+                    
+                    <!--Create new reservation card-->
+                    <div class="col mb-4 d-flex">
+                        <div class="card-item w-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Create a new reservation!</h5>
+                                <!-- Pirat oppdater under her pls  -->
+                                @if (Model.Any()) 
+                                {
+                                     <p class="card-text">
+                                        Want to make another booking for a new meeting or reschedule?
+                                    </p>
+                                }
+                                else
+                                {
+                                    <p class="card-text">
+                                        You don't have any active reservations yet. 
+                                        Ready to book a study room? Get started below!
+                                    </p>   
+                                }
+                                <br>
+                                <a asp-controller="Room" asp-action="RoomBooking" class="btn btn-primary">
+                                    <i class="fa-regular pointer-events-none fa-calendar-plus"></i> Book a Room
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Previous reservation-->
+            <div class="tab-pane fade" id= "previous">
+                <div class="row row-cols-1 row-cols-md-2 gy-4">
+                    @if (Model.Any(reservation => reservation.Status == "Previous"))
+                    {
+                        @foreach (var reservation in Model.Where(Reservation => Reservation.Status == "Previous"))
+                        {
+                            <div class="col mb-4 d-flex">
+                                <partial name="~/Views/Shared/_ReservationCard.cshtml" model="reservation"></partial>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12">
+                            <p>No previous reservations found.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>

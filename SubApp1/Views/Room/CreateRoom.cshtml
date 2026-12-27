@@ -1,0 +1,139 @@
+@model StudyBookingTool.ViewModels.CreateRoomViewModel
+
+  @{
+    ViewData["Title"] = "Create new Room";
+  }
+
+  <section class="container" >
+    <!-- Back button -->
+    <a 
+      asp-controller="Room" 
+      asp-action="ManageRooms"
+      class="btn back-btn"> 
+      <i class="fa-solid fa-angle-left"></i>
+      Rooms
+    </a>
+
+    <h1>Create a new study Room</h1>
+
+  @if (!ViewData.ModelState.IsValid)
+  {
+    <div class="alert alert-warning" role="alert">
+      <p>Please correct the following <strong>errors</strong>:</p>
+      <div asp-validation-summary="All" class="text-danger"></div>
+    </div>
+    
+  }
+  <form asp-controller="Room"
+        id="createRoom"
+        asp-action="CreateRoom"
+        method="post"
+        class="mt-4">
+
+        <!--Room number and floor-->
+        <div class="row">
+          <div class="col">
+            <label asp-for="RoomNumber" class="form-label">
+              <i class="fa-solid fa-door-open"></i>
+              Room number</label>
+
+              <input asp-for="RoomNumber" class="form-control"/>
+              <span asp-validation-for="RoomNumber" class="text-danger"></span>              
+          </div>
+          <div class="col">
+            <label asp-for="Floor" class="form-label">
+              <i class="fa-solid fa-stairs"></i>
+              Floor</label>
+
+            <input asp-for="Floor" type="number" class="form-control"/>
+            <span asp-validation-for="Floor" class="text-danger"></span>
+          </div>
+        </div>
+
+        <!--Capacity-->
+        <div class="row mt-3">
+          <div class="col">  
+            <label asp-for="Capacity" class="form-label">
+              <i class="fa-solid fa-users"></i>
+              Minimum Capacity</label>
+              
+            <input asp-for="Capacity" type="number" class="form-control" placeholder="Number of people" />
+            <span asp-validation-for="Capacity" class="text-danger"></span>
+          </div>
+        </div>
+
+        <!--Area and building-->
+        <hr>
+        <div class="row">
+          <div class="col">
+            <label asp-for="Area" class="form-label">
+              <i class="fa-solid fa-location-dot"></i>
+              Area</label>
+              <select asp-for="Area" id="area" class="form-control">
+                <option value="">Select Area</option>
+                @foreach (var area in Model.AllAreas)
+                {
+                  <option value="@area" selected ="@(Model.Area == area)"> @area </option>
+                }
+              </select>
+              <span asp-validation-for="Area" class="text-danger"></span>
+          </div>
+          <div class="col">
+          <label asp-for="BuildingId" class="form-label">
+            <i class="fa-solid fa-building"></i>
+                    Building</label>
+          <select asp-for="BuildingId" id="buildingId" class="form-control">
+            <option value="">Select building</option>
+            @foreach (var building in Model.Buildings) 
+            {
+            <option value="@building.Id" selected ="@(Model.BuildingId == building.Id)"> @building.Name</option>
+            }
+          </select>
+          <span asp-validation-for="BuildingId" class="text-danger"></span>
+          </div>
+        </div>
+
+        <!--Attributes-->
+        <hr>
+        <h4>Attributes</h4>
+        <p> Select attributes the room has. </p>
+        <div class="d-flex flex-wrap">
+          @foreach (var roomAttribute in Model.Attributes)
+          {
+            <div class="p-2 ml-4">
+              <input type="checkbox" name="AttributeIds" value="@roomAttribute.Id" id="@roomAttribute.Id"
+              checked="@(Model.AttributeIds.Contains(roomAttribute.Id))">
+              <label for="@roomAttribute.Id">@roomAttribute.Description</label>
+            </div>
+          }
+        </div>
+        
+        <!-- Buttons -->
+        <div class="form mt-4">
+        <button type="submit" class="btn btn-primary ml-2">
+        <i class="fa-solid fa-plus"></i>
+            Create room</button>
+
+        <a asp-controller="Room" 
+            asp-action="ManageRooms" 
+            class="btn btn-secondary ml-2">
+               <i class="fa-solid fa-xmark"></i>
+               Cancel</a>
+      </div>
+    </form>
+  </section>
+
+  <!--Add the section Scripts block to the bottom of any view that contains a form requiring
+  client-side validation-->
+
+  @section Scripts {
+  <partial name="_ValidationScriptsPartial"/>
+}
+
+<script src="~/js/roomSearch.js"></script>
+
+
+
+
+
+        

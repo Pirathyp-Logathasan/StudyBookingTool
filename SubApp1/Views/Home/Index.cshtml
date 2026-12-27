@@ -1,0 +1,68 @@
+﻿  <!-- Index -->
+  <section class="container page-container text-center">
+    <img class="img-fluid page-logo" src="~/images/RoomSail_logo.png" alt="RoomSail logo 1:3 ratio"> 
+    <h1>RoomSail</h1>
+      <p> We are the perfect solution for anyone seeking focus, productivity, 
+        and a touch of "zen" in their daily study routine. With our tool, 
+        you can quickly and effortlessly book group rooms across our local 
+        facilities. We offer access to many buildings with group rooms
+        that have different equipments installed. 
+        You can filter these equipments and other parameters to
+        ensure you and your study group can always 
+        find the ideal space to focus and collaborate.</p>
+
+      <p>RoomSail is brought to you by Badabing™ which is
+        an epic team of five students who mostly communicate 
+        by waving awkwardly at each other across quiet lecture halls. 
+        We work hard to bring you both quality and quantity.</p>
+      <a asp-controller="Room" 
+      asp-action="RoomBooking" 
+      class="btn btn-primary col-lg-2 mt-2">
+      <i class="fa-regular fa-calendar-plus"></i>
+      Book a room</a>
+
+  @if (!User.IsInRole("Admin"))
+  {
+    <hr>
+      <p> Here you can view your current, previous, and future room reservations. 
+        You can cancel a reservation anytime directly in the reservations page linked below. 
+        If you cannot cancel it yourself, please contact an administrator to have it removed for you. </p>
+
+    <a asp-controller="Reservation" 
+       asp-action ="ReservationList" 
+       class="btn btn-info col-lg-2 mt-2">
+       <i class="fa-regular fa-calendar"></i>
+       Reservations</a>
+  }
+    
+    @*Ensures that only admins can see the "Manage Rooms" 
+      and "Manage Attributes" navigation links."*@
+    @if (User.IsInRole("Admin"))
+    {
+      <hr>
+      <h2> Admin Management</h2>
+        <p class="text-center">As admin 
+        you have permissions to administrate and manage all 3 domain entities
+        with full access to CRUD operations</p>
+                          
+        <a asp-controller="Reservation" 
+        asp-action ="ReservationList" 
+        class="btn btn-primary col-lg-2 ml-2 mt-2">
+        <i class="fa-regular fa-calendar"></i> 
+        Reservations</a>
+                        
+        <a class="btn btn-primary col-lg-2 ml-2 mt-2" 
+        asp-area="" asp-controller="Room"
+        asp-action="ManageRooms">
+        <i class="fa-solid fa-building"></i> 
+        Rooms
+        </a>
+    
+        <a class="btn btn-primary col-lg-2 ml-2 mt-2"
+        asp-area="" asp-controller="Attribute"
+        asp-action="ReadAttribute">
+        <i class="fa-solid fa-layer-group"></i> 
+        Attributes
+        </a>                
+    }
+  </section>

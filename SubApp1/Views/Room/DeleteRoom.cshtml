@@ -1,0 +1,102 @@
+
+@model StudyBookingTool.ViewModels.DeleteRoomViewModel
+
+  @{
+    ViewData["Title"] = "Delete Study Room";
+  }
+
+<section class="container page-container">
+  <a 
+      asp-controller="Room" 
+      asp-action="ManageRooms"
+      class="btn back-btn"> 
+      <i class="fa-solid fa-angle-left"></i>
+      Rooms
+    </a> 
+
+  <h1>Delete study room</h1>
+  
+  <div class="alert alert-danger" role="alert">
+    <p>Are you sure you want to delete this room? This cannot be undone.</p>
+
+    @if (Model.CountReservation > 0)
+    {
+      <p>
+        <strong>
+          This room has @Model.CountReservation
+          @(Model.CountReservation == 1 ? "reservation" : "reservations") associated with it.
+          All associated reservations, including previous ones, will also be permanently deleted.
+        </strong>
+      </p>
+    }
+  </div>
+  <hr>
+    <!-- Location -->
+    <div class="row mb-3">
+    <div class="col-6 mx-2 info-box">
+      <h4 class="info-box-title"> Location</h4>
+        <p><i class="fa-solid fa-building"></i>
+          <strong>Building:</strong> @Model.Room.Building.Name</p>
+        <p><i class="fa-solid fa-stairs"></i>
+          <strong>Floor:</strong> 
+          @*Displays the floor number*@  
+          @if (Model.Room.Floor == -1)
+          {
+           <span>@(Model.Room.Floor) (Basement)</span>
+          }
+           else if (Model.Room.Floor == 0)
+          {
+          <span>@(Model.Room.Floor) (Ground Floor)</span>
+          }
+          else if (Model.Room.Floor == 1)
+          {
+          <span>@(Model.Room.Floor)st Floor</span>
+          }
+          else if (Model.Room.Floor == 2)
+          {
+          <span>@(Model.Room.Floor)nd Floor</span>
+          }
+          else if (Model.Room.Floor == 3)
+          {
+          <span>@(Model.Room.Floor)rd Floor</span>
+          }
+          else
+          {
+          <span> @(Model.Room.Floor)th Floor</span>
+          }
+
+        </p> 
+        <p><i class="fa-solid fa-location-dot"></i>
+          <strong>Area:</strong> @Model.Room.Area</p>
+    </div>
+    <!-- Room specifications -->
+    <div class="col mx-2 info-box">
+      <h4 class="info-box-title"> Room details:</h4>
+        <p><i class="fa-solid fa-hashtag"></i>
+          <strong>Room Number:</strong> @Model.Room.RoomNumber</p>
+        <p><i class="fa-solid fa-users"></i>
+          <strong>Capacity:</strong> @Model.Room.Capacity </p>
+         <p><strong>Attributes:</strong></p>
+        <ul class="list-unstyled">
+          @foreach (var roomAttribute in Model.Room.Attributes)
+          {
+            <li class="ml-3"><span class="badge badge-light">@roomAttribute.Description</span></li>
+          }
+        </ul>
+    </div>
+  </div>
+    <form asp-controller="Room" asp-action="DeleteRoomConfirmed" method="post">
+      <input type="hidden" name="id" value="@Model.Room.RoomId">
+
+      <button type="submit" class="btn btn-danger ml-2">
+        <i class="fa-solid fa-trash"></i>
+        Delete room
+      </button>
+      
+      <a asp-controller="Room" asp-action="ManageRooms" class="btn btn-secondary ml-2">
+      <i class="fa-solid fa-xmark"></i>
+      Cancel
+      </a>
+    </form>
+</section>
+

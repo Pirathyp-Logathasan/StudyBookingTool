@@ -1,0 +1,68 @@
+.browse-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) minmax(220px, 280px);
+    gap: 1.5rem;
+    /* collumn spacing :)*/
+    align-items: start;
+    padding: 20px;
+    margin: 0 auto;
+    max-width: 1500px;
+}
+
+/* Search */
+.SearchAside {
+    align-self: stretch;
+}
+
+.room-search {
+    color: white;
+    background-color: #1f3329;
+    border: 2px solid #18251d;
+    border-radius: 5px;
+}
+
+/* Rooms */
+.room-card.card {
+    color: #f2f2f2;
+    background-color: #1f3329;
+    border: 2px solid #18251d;
+    margin-bottom: 1rem;
+    transition: transform 0.2s ease;
+}
+
+.room-card.card:hover {
+    transform: translateY(-2px);
+}
+
+.room-card .card-body {
+    padding: 1.25rem;
+}
+
+.attribute-layout {
+    display: grid;
+    text-align: left;
+}
+
+/* Booking panel */
+.booking-panel {
+    position: sticky;
+    top: 20px;
+    padding: 1.25rem;
+    color: #f2f2f2;
+    background-color: #1f3329;
+    border: 2px solid #18251d;
+    border-radius: 5px;
+}
+
+/* Phone scaling (early)*/
+@media (max-width: 900px) {
+    .browse-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .SearchAside,
+    .BookingPanel {
+        position: static;
+    }
+
+}

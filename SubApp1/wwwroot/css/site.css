@@ -1,0 +1,149 @@
+/*text sizing*/
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+}
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+/* text tags / elements */
+h1, h2{
+  font-weight: 700;
+}
+h3,h4{
+  font-weight: 500;
+}
+h1, h2, h3, h4 {
+  margin-left: 25px;
+  text-shadow: 4px 4px #18251D ;
+}
+p{
+  text-align: left;
+  margin: 10px;
+  margin-top: 20px; /* to easier differentiate individual paragraphs */
+  line-height: 25px;
+}
+.table{
+  color: white;
+}
+/* Animations */
+.btn,
+.card-item,
+.active {
+  transition: transform 0.2s ease;
+}
+.btn:hover,
+.card-item:hover{
+  transform: translateY(-2px);
+}
+.active{
+  transform: translateY(-5px);
+}
+/* Buttons */
+.back-btn,
+.back-btn:hover{
+  background-color: #101913;
+  position: absolute;
+  top: -22px;
+  border-radius: 50px;
+  color: white;
+}
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 5px 2px rgb(255, 183, 121);
+}
+label.checkbox:hover{
+  cursor: pointer; /* to indicate the text is also clickable */
+}
+/* utility classes */
+section{ /* huge container for content */
+  position: relative;
+  margin-bottom: 30px;
+  padding: 30px;
+  background-color: #1F3329;
+  border-top: solid 4px #18251D;
+  border-bottom: solid 7px #101913;
+  border-radius: 5px;
+}
+.slim-container {
+  width: calc(100% - 30px);
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 575.98px) {
+  .slim-container {
+    padding: 20px 16px;
+  }
+
+  .page-container {
+    width: calc(100% - 30px);
+    padding: 20px 16px;
+  }
+}
+section .row,
+section input,
+input[type="checkbox"]{
+  padding-left: 1vw;
+  padding-right: 1vw;
+}
+input[type="checkbox"]{
+  transform: scale(1.3); 
+  cursor: pointer;
+  margin-right: 5px;
+}
+hr{ /* divide content for less eye constrain*/
+  border: solid 4px #18251D;
+}
+.card-item{
+  margin: 5px;
+  background-color: #18251D;
+  border: solid 2px #18251D;
+  border-radius: 25px;
+}
+.info-box{
+  border: solid 3px #18251D;
+  padding: 0;
+  position: relative;
+}
+.info-box-title{
+  width: 100%;
+  margin: 0;
+  padding: 5px;
+  padding-left: 2vw;
+  background-color: #18251D;
+}
+.form-floating>.form-control-plaintext::placeholder,
+.form-floating>.form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+.form-floating>.form-control-plaintext:focus::placeholder,
+.form-floating>.form-control:focus::placeholder {
+  text-align: start;
+}
+/* logo */
+img.page-logo{
+  max-width: 800px; /* bigger than this its no longer good quality */
+  width: 60vw;
+}
+img.nav-logo{
+  max-height: 25px;
+  transform: scale(1.6); /*scale so the navbar doesnt change height size */
+  transform-origin: 10px; /* so it doesnt smash into left wall */
+  margin-right: 3vw;
+}
